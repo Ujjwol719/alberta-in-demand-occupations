@@ -96,7 +96,7 @@ with st.sidebar:
     st.header("Options")
     view = st.radio(
         "What do you want to see?",
-        ["Find my job", "All jobs map", "Top shortage jobs", "Data and tech roles", "Edmonton region", "Calgary region"],
+        ["Find my job", "All jobs map", "Top shortage jobs", "Data and tech roles", "Edmonton region", "Calgary region", "Best for newcomers", "Wage / salary"],
     )
     st.divider()
     sector_pick = st.multiselect("Sector", list(SECTORS.values()))
@@ -172,6 +172,17 @@ if selected is not None:
         f'<div class="scale">{scale}</div></div>',
         unsafe_allow_html=True,
     )
+
+    wage_path = ROOT / "data" / "processed" / "alberta_wages_clean.csv"
+    if wage_path.exists():
+        wages = pd.read_csv(wage_path, dtype={"noc_code": str})
+        w = wages[(wages["noc_code"] == selected["noc_code"]) &
+                  (wages["region"].isin(["Alberta", "Edmonton", "Calgary"]))]
+        if not w.empty:
+            st.write("**Wage (Job Bank 2026, hourly unless marked annual):**")
+            st.dataframe(w[["region", "low", "median", "high"]].rename(
+                columns={"region": "Region", "low": "Low $", "median": "Median $", "high": "High $"}),
+                width="stretch", hide_index=True)
 
     # Similar occupations in shortage: longest shared NOC prefix, then sector.
     code = selected["noc_code"]
@@ -295,6 +306,17 @@ if EDMONTON.exists():
             f"scientists and database analysts) are forecast to grow from "
             f"{int(r['emp_2023']):,} jobs in 2023 to {int(r['emp_2033']):,} in 2033."
         )
+
+st.subheader("Best for newcomers")
+st.write("Shortage jobs with a lower training barrier (TEER 3, 4 or 5). "
+         "These usually need a college diploma under 2 years, high school, or short training.")
+newcomer = df[(df["tightness_score"] > 0) & (df["noc_code"].str[1].isin(["3", "4", "5"]))].sort_values(
+    ["tightness_score", "occupation"], ascending=[False, True]
+).head(20)
+for _, row in newcomer.iterrows():
+    if st.button(f'{row["occupation"]} — {row["tightness"]} · {row["education"]}', key=f'new-{row["noc_code"]}'):
+        st.query_params["noc"] = row["noc_code"]
+        st.rerun()
 
 st.subheader("Location: Calgary region")
 if CALGARY.exists():
