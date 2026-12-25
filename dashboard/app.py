@@ -113,6 +113,12 @@ default_name = None
 if url_noc and url_noc in by_code.index:
     default_name = by_code.loc[url_noc, "occupation"]
 
+st.markdown(
+    '<p class="ab-meta"><strong>Location:</strong> Alberta (all regions) for the shortage forecast below. '
+    'Edmonton region outlook is shown further down this page.</p>',
+    unsafe_allow_html=True,
+)
+
 query = st.text_input("Search your occupation", placeholder="Start typing, for example: data, nurse, welder")
 if query:
     hits = [n for n in names if query.lower() in n.lower()]
@@ -233,6 +239,7 @@ st.dataframe(
 )
 
 # Edmonton region outlook, if present (kept from the earlier version).
+st.subheader("Location: Edmonton region")
 if EDMONTON.exists():
     edm = pd.read_csv(EDMONTON)
     focus = edm[edm["occupation"].str.startswith("212", na=False)]
