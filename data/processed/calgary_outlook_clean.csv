@@ -1,0 +1,97 @@
+occupation,emp_2023,emp_2033,avg_growth,region
+Total,963700,1223700.0,0.024189113988292,Calgary
+000 Legislative and senior managers (except legislators),1400,4800.0,0.13191510226327624,Calgary
+"100 Specialized middle management occupations in administrative services, financial and business services and communication (except broadcasting)",15800,20600.0,0.02712736717178583,Calgary
+111 Professional occupations in finance,22400,28900.0,0.02594377726452386,Calgary
+112 Professional occupations in business,19900,25600.0,0.02553216531935294,Calgary
+120 Administrative and financial supervisors,6800,8800.0,0.02570071292127658,Calgary
+121 Specialized administrative occupations,10800,13900.0,0.025729485906973347,Calgary
+"122 Accounting, insurance and related business administrative occupations",14800,17200.0,0.015378874996152647,Calgary
+131 Administrative occupations,32200,39200.0,0.019937918473498194,Calgary
+132 Transportation and production logistics coordinators and customs brokers and related broker occupations,1700,2200.0,0.023485909971646235,Calgary
+"141 Office, court, and data support occupations",15600,12700.0,-0.02035476551536103,Calgary
+"142 Financial, insurance and related administrative support workers",8300,9400.0,0.012459574486783365,Calgary
+"143 Library, correspondence and other clerks",1100,1000.0,-0.01314609111066244,Calgary
+"144 Supply chain logistics, tracking and scheduling coordination occupations",10300,11600.0,0.011488641571231329,Calgary
+"200 Specialized middle management occupations in engineering, architecture, science and information systems",5200,6700.0,0.027409536536249824,Calgary
+211 Professional occupations in natural sciences,4600,6400.0,0.03252148075273893,Calgary
+212 Professional occupations in applied sciences (except engineering),31800,51300.0,0.049292371940087024,Calgary
+213 Professional occupations in engineering,21600,27900.0,0.02593774146024246,Calgary
+221 Technical occupations related to natural sciences,3100,4300.0,0.032509329913898564,Calgary
+222 Technical occupations related to applied sciences (except engineering),13900,18200.0,0.027183406614960125,Calgary
+223 Technical occupations related to engineering,9500,12200.0,0.026145232717787636,Calgary
+300 Specialized middle management occupations in health care,1600,2500.0,0.042679591610259714,Calgary
+311 Health treating and consultation services professionals,10200,14600.0,0.03623975079007349,Calgary
+312 Therapy and assessment professionals,6400,9800.0,0.04309211166005942,Calgary
+313 Nursing and allied health professionals,16200,24000.0,0.03991698695962538,Calgary
+321 Technical occupations in health (except practitioners of natural healing),24200,35100.0,0.03799033620775514,Calgary
+322 Practitioners of natural healing,2800,4300.0,0.0437070144148191,Calgary
+331 Assisting occupations in support of health services,25900,36500.0,0.0347410807627051,Calgary
+"400 Managers in public administration, in education and social and community services and in public protection services",5700,7900.0,0.03355662601691765,Calgary
+411 Professional occupations in law,3800,5200.0,0.030612716055262657,Calgary
+412 Professional occupations in education services,34800,46000.0,0.02808964398658389,Calgary
+413 Professional occupations in social and community services,12200,16900.0,0.033595374449727065,Calgary
+414 Professional occupations in government services,11000,14700.0,0.029083637766470428,Calgary
+421 Occupations in front-line public protection services,5800,7100.0,0.020219672923806487,Calgary
+"422 Paraprofessional occupations in legal, social, community and education services",17800,25300.0,0.036034911426757965,Calgary
+431 Assisting occupations in educational,7900,12200.0,0.04463376271787722,Calgary
+432 Assisting occupations in legal and public protection,2300,3100.0,0.031102608775795827,Calgary
+441 Home care provider occupations,4200,6000.0,0.03705255563807548,Calgary
+442 Primary combat members of the Canadian Armed Forces,,100.0,0.19710484894920074,Calgary
+"451 Student monitors, crossing guards and related occupations",500,700.0,0.028723004222967384,Calgary
+"500 Specialized middle management occupations in art, culture, recreation and sport",1100,1600.0,0.045570512561595056,Calgary
+511 Professional occupations in art and culture,5300,7700.0,0.03904847542499386,Calgary
+521 Technical occupations in art and culture,6600,9200.0,0.03326539858710489,Calgary
+531 Occupations in art and culture,3800,5500.0,0.03852048012143987,Calgary
+532 Occupations in sports,700,1200.0,0.05059793119203149,Calgary
+541 Support occupations in sport,,,,Calgary
+551 Support occupations in art and culture,300,500.0,0.046448429489938305,Calgary
+600 Middle management occupations in retail and wholesale trade and customer services,24400,29900.0,0.020355922764236235,Calgary
+620 Retail sales and service supervisors,21700,26700.0,0.02087639025633765,Calgary
+621 Specialized sales occupations,8700,10100.0,0.015491347979753978,Calgary
+622 Specialized services occupations,3800,5300.0,0.032822740097561275,Calgary
+631 Occupations in sales,11200,12700.0,0.01246636308041842,Calgary
+632 Occupations in services,17200,21200.0,0.02162454390398172,Calgary
+641 Retail salespersons and non-technical wholesale trade sales and account representatives,41800,47700.0,0.013201622363540676,Calgary
+642 Occupations in personal service,500,700.0,0.04024423872028633,Calgary
+"643 Occupations in food, accommodation and tourism",7500,10000.0,0.029998023379220397,Calgary
+"644 Occupations in customer, information and protective services",15100,18800.0,0.022548182267394058,Calgary
+651 Sales support occupations,27500,29200.0,0.006146013140854367,Calgary
+"652 Support occupations in food, accommodation and tourism",30600,33800.0,0.009985426196680015,Calgary
+653 Support occupations in cleaning and related services,19900,20800.0,0.0046026557406328664,Calgary
+700 Middle management occupations in trades and transportation,16100,21300.0,0.028475027604045144,Calgary
+720 Technical trades contractors and supervisors,20600,26900.0,0.027342894695547893,Calgary
+721 Technical industrial trades,10100,11700.0,0.014793653960312758,Calgary
+722 Technical electrical trades,11800,15600.0,0.02869108017872408,Calgary
+723 Technical construction trades,14100,18100.0,0.025397918906620576,Calgary
+724 Technical maintenance trades,24500,29800.0,0.019864539323657882,Calgary
+725 Technical equipment operation trades,800,1100.0,0.028451750715294887,Calgary
+726 Transportation officers and controllers,1700,2500.0,0.039365315496229014,Calgary
+729 Other technical trades,500,600.0,0.029600532153334802,Calgary
+731 General construction trades,6800,8900.0,0.027484097200242273,Calgary
+"732 Building maintenance installers, servicers and repairers",7900,10000.0,0.024637661112828012,Calgary
+733 Transportation occupations,24200,29200.0,0.019074301951148807,Calgary
+"734 Operators, drillers and blasters",6000,7300.0,0.019604106577485635,Calgary
+741 Mail and message distribution occupations,2800,3500.0,0.021666660241390533,Calgary
+"742 Transport equipment operators, utility maintenance and related workers",4900,6200.0,0.024044152750013637,Calgary
+751 Helpers and labourers,19900,24900.0,0.022637275846982143,Calgary
+"752 Transport drivers, operators and labourers",9300,11200.0,0.018478505819210934,Calgary
+800 Middle management occupations in production and agriculture,17200,18300.0,0.005902653023753835,Calgary
+"820 Supervisors in natural resources, agriculture and related production",13700,16700.0,0.01958433271886424,Calgary
+831 Occupations in natural resources and fisheries,4300,5000.0,0.015429711205534647,Calgary
+841 Workers in natural resources and fisheries,4500,5200.0,0.014648053670291317,Calgary
+"851 Harvesting, landscaping and natural resources labourers",10300,13100.0,0.023707223646223508,Calgary
+900 Middle management occupations in manufacturing and utilities,4100,4700.0,0.015420231020974274,Calgary
+"920 Supervisors, processing, manufacturing, assembly and fabrication occupations",4100,5600.0,0.03346322721149349,Calgary
+921 Utilities equipment operators and controllers,2500,2800.0,0.010574577206349068,Calgary
+931 Central control and process operators in processing and manufacturing,3700,4100.0,0.010384155478810265,Calgary
+932 Aircraft assemblers and aircraft assembly inspectors,100,200.0,0.04658682625740986,Calgary
+941 Processing and manufacturing machine operators and related production workers,9300,11500.0,0.021543681961475693,Calgary
+942 Assemblers and inspectors in manufacturing,6500,7700.0,0.016679470092573822,Calgary
+"951 Labourers in processing, manufacturing and utilities",3800,4700.0,0.021180217141044854,Calgary
+Notes: ,,,,Calgary
+Blank: Occupations with less than 50 persons or quality concerns have been suppressed or removed. ,,,,Calgary
+The sum of employment for all 3-digit NOCs might not add up to the total due to rounding and suppression.,,,,Calgary
+"Source: Alberta’s occupational outlook, 2023-2033",,,,Calgary
+"Prepared by Jobs, Economy and Trade - Labour Market Evidence.",,,,Calgary
+For further information contact JET.LFSAnalyst@gov.ab.ca.,,,,Calgary
