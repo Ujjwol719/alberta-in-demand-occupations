@@ -1,94 +1,256 @@
-"""Alberta In-Demand Occupations dashboard (Streamlit) — Colourful Alberta theme.
+"""Alberta In-Demand Occupations — custom-designed Streamlit app.
 
 Run: streamlit run dashboard/app.py
-Data: data/processed/stef_clean.csv (built by src/clean.py)
+Data: data/processed/stef_clean.csv (Alberta STEF 2024-2026, open.alberta.ca)
 """
+import html
 from pathlib import Path
 
 import pandas as pd
-import plotly.express as px
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed" / "stef_clean.csv"
+EDMONTON = ROOT / "data" / "processed" / "edmonton_outlook_clean.csv"
 
-# Alberta colours: sky, wheat gold, Rockies teal, sunset orange, prairie green
-COLOURS = {
-    "Notable Shortage": "#E4572E",
-    "Mild Shortage": "#F2A541",
-    "Relatively Balanced": "#2A9D8F",
-    "Mild Surplus": "#457B9D",
-    "Notable Surplus": "#6D597A",
+SECTORS = {
+    "0": "Senior management",
+    "1": "Business, finance and administration",
+    "2": "Natural and applied sciences",
+    "3": "Health",
+    "4": "Education, law, social, community and government",
+    "5": "Art, culture, recreation and sport",
+    "6": "Sales and service",
+    "7": "Trades, transport and equipment operators",
+    "8": "Natural resources and agriculture",
+    "9": "Manufacturing and utilities",
 }
-ORDER = list(COLOURS.keys())
+TEER = {
+    "0": "Management",
+    "1": "University degree",
+    "2": "College diploma, or apprenticeship of 2+ years",
+    "3": "College diploma, or apprenticeship under 2 years",
+    "4": "High school or several weeks of training",
+    "5": "Short demonstration, no formal education",
+}
+# Forecast colours: blue (shortage) -> grey (balanced) -> ochre (surplus).
+# Dark enough for white text where text sits on them.
+FORECAST = [
+    ("Notable Shortage", "#0B4F8A", "Many more openings than workers are expected."),
+    ("Mild Shortage", "#3E7CB1", "More openings than workers are expected."),
+    ("Relatively Balanced", "#8A939B", "Openings and workers are expected to be about even."),
+    ("Mild Surplus", "#C98A1B", "More workers than openings are expected."),
+    ("Notable Surplus", "#8A5A00", "Many more workers than openings are expected."),
+]
+COLOUR = {name: c for name, c, _ in FORECAST}
+EXPLAIN = {name: e for name, _, e in FORECAST}
 
-st.set_page_config(page_title="Alberta In-Demand Occupations", page_icon="🍁", layout="wide")
+st.set_page_config(page_title="Alberta In-Demand Occupations", layout="wide")
 
 st.markdown(
     """
+    <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
-    .hero {background: linear-gradient(90deg,#0B3954,#087E8B 45%,#F2A541);
-           padding: 2rem; border-radius: 18px; color: white; margin-bottom: 1.2rem;}
-    .hero h1 {color: white; margin: 0; font-size: 2.4rem;}
-    .hero p {color: #EAF6F6; margin: .4rem 0 0;}
-    .card {background: white; border-radius: 14px; padding: 1.1rem;
-           box-shadow: 0 4px 18px rgba(11,57,84,.12); text-align: center;}
-    .card .num {font-size: 2rem; font-weight: 800; color: #0B3954;}
-    .card .lab {color: #5A6C7D;}
+    html, body, [class*="css"] { font-family: 'Overpass', sans-serif; }
+    .block-container { max-width: 1080px; padding-top: 2rem; }
+    h1.ab { font-size: 2.6rem; line-height: 1.12; color: #12302B; font-weight: 800; margin: 0 0 .4rem; }
+    .ab-sub { color: #3D4A44; font-size: 1.05rem; max-width: 44rem; }
+    .ab-rule { height: 6px; background: #F2C230; width: 72px; margin: 1rem 0 1.4rem; }
+    .ab-detail { border-left: 6px solid #0B4F8A; padding: .2rem 0 .2rem 1rem; margin: 1rem 0; }
+    .ab-detail h2 { margin: 0 0 .2rem; color: #12302B; }
+    .ab-meta { color: #3D4A44; }
+    .scale { display: flex; gap: 4px; margin: .8rem 0 .3rem; flex-wrap: wrap; }
+    .scale div { flex: 1 1 90px; padding: .45rem .4rem; color: #fff; font-size: .8rem;
+                 text-align: center; border-radius: 4px; opacity: .45; }
+    .scale div.on { opacity: 1; outline: 3px solid #12302B; font-weight: 700; }
+    .legend { display: flex; gap: 1rem; flex-wrap: wrap; margin: .5rem 0; font-size: .9rem; }
+    .legend span i { display: inline-block; width: 14px; height: 14px; margin-right: .35rem;
+                     vertical-align: -2px; border-radius: 2px; }
+    .sector-row { margin: .55rem 0; }
+    .sector-name { font-weight: 600; color: #12302B; font-size: .92rem; margin-bottom: .2rem; }
+    .squares { display: flex; flex-wrap: wrap; gap: 3px; }
+    .sq { width: 16px; height: 16px; border-radius: 2px; display: inline-block; }
+    .sq.sel { outline: 3px solid #12302B; outline-offset: 1px; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #0B4F8A !important; }
+    @media (max-width: 480px) { h1.ab { font-size: 1.9rem; } .sq { width: 13px; height: 13px; } }
     </style>
-    <div class="hero">
-      <h1>🍁 Alberta In-Demand Occupations</h1>
-      <p>Which jobs does Alberta need most? Data: Alberta Short-Term Employment Forecast 2024–2026 (open.alberta.ca) · Built by Youju</p>
-    </div>
     """,
     unsafe_allow_html=True,
 )
 
-df = pd.read_csv(DATA, dtype={"noc_code": str})
 
-cards = [
-    (len(df), "Occupations tracked"),
-    (int((df["tightness_score"] > 0).sum()), "In shortage"),
-    (int(((df["is_data_role"]) & (df["tightness_score"] > 0)).sum()), "Data roles in shortage"),
-]
-for col, (num, lab) in zip(st.columns(3), cards):
-    col.markdown(f'<div class="card"><div class="num">{num}</div><div class="lab">{lab}</div></div>',
-                 unsafe_allow_html=True)
+@st.cache_data
+def load():
+    df = pd.read_csv(DATA, dtype={"noc_code": str})
+    df["noc_code"] = df["noc_code"].str.zfill(5)
+    df["sector"] = df["noc_code"].str[0].map(SECTORS)
+    df["education"] = df["noc_code"].str[1].map(TEER)
+    return df
 
-st.subheader("💻 Headline for data / ML job seekers")
-data_roles = df[df["is_data_role"]].sort_values("tightness_score", ascending=False)
-st.dataframe(data_roles[["noc_code", "occupation", "tightness"]], use_container_width=True)
-st.success("Database analysts and data administrators: **Notable Shortage** · Data scientists: **Mild Shortage**")
 
-st.subheader("📊 All occupations by tightness")
-counts = df["tightness"].value_counts().reindex(ORDER).rename_axis("Category").reset_index(name="Occupations")
-fig = px.bar(counts, x="Category", y="Occupations", color="Category",
-             color_discrete_map=COLOURS, text="Occupations")
-fig.update_layout(showlegend=False, plot_bgcolor="white")
-st.plotly_chart(fig, use_container_width=True)
+df = load()
+total = len(df)
+shortage = int((df["tightness_score"] > 0).sum())
+counts = df["tightness"].value_counts()
 
-st.subheader("🔎 Search occupations")
-query = st.text_input("Type part of an occupation name")
-category = st.multiselect("Category", ORDER)
-view = df
+# --- 1. Opening -------------------------------------------------------------
+st.markdown(
+    f'<h1 class="ab">{shortage} of {total} occupations in Alberta are forecast '
+    f'to be short of workers.</h1>'
+    f'<p class="ab-sub">Shortage means more openings are expected than available workers. '
+    f'This covers 2024–2026. It is a forecast, not a guarantee of a job.</p>'
+    f'<div class="ab-rule"></div>',
+    unsafe_allow_html=True,
+)
+
+names = df.sort_values("occupation")["occupation"].tolist()
+by_name = df.set_index("occupation")
+by_code = df.set_index("noc_code")
+
+# Selected job lives in the URL (?noc=21211) so links can be shared.
+url_noc = st.query_params.get("noc")
+default_name = None
+if url_noc and url_noc in by_code.index:
+    default_name = by_code.loc[url_noc, "occupation"]
+
+query = st.text_input("Search your occupation", placeholder="Start typing, for example: data, nurse, welder")
 if query:
-    view = view[view["occupation"].str.contains(query, case=False, na=False)]
-if category:
-    view = view[view["tightness"].isin(category)]
-st.dataframe(view[["noc_code", "occupation", "tightness"]], use_container_width=True)
+    hits = [n for n in names if query.lower() in n.lower()]
+    if not hits:
+        st.warning(f'No occupation matches “{query}”. Try a shorter word, or browse the map below.')
+        chosen = None
+    else:
+        chosen = st.selectbox("Choose your occupation", hits)
+else:
+    chosen = st.selectbox(
+        "Or choose from the list",
+        names,
+        index=names.index(default_name) if default_name in names else None,
+        placeholder="Choose an occupation",
+    )
 
-st.subheader("📍 Edmonton region (2023–2033 outlook)")
-try:
-    edm = pd.read_csv(ROOT / "data" / "processed" / "edmonton_outlook_clean.csv")
+selected = None
+if chosen:
+    selected = by_name.loc[chosen]
+    if st.query_params.get("noc") != selected["noc_code"]:
+        st.query_params["noc"] = selected["noc_code"]
+
+# --- 2. Occupation detail ----------------------------------------------------
+if selected is not None:
+    scale = "".join(
+        f'<div class="{"on" if name == selected["tightness"] else ""}" '
+        f'style="background:{colour}">{html.escape(name)}</div>'
+        for name, colour, _ in FORECAST
+    )
+    st.markdown(
+        f'<div class="ab-detail"><h2>{html.escape(str(selected.name))}</h2>'
+        f'<p class="ab-meta">NOC {html.escape(selected["noc_code"])} · '
+        f'{html.escape(selected["sector"])} · Usual education: {html.escape(selected["education"])}</p>'
+        f'<p><strong>{html.escape(selected["tightness"])}.</strong> '
+        f'{html.escape(EXPLAIN[selected["tightness"]])}</p>'
+        f'<div class="scale">{scale}</div></div>',
+        unsafe_allow_html=True,
+    )
+
+    # Similar occupations in shortage: longest shared NOC prefix, then sector.
+    code = selected["noc_code"]
+    pool = df[(df["tightness_score"] > 0) & (df["noc_code"] != code)].copy()
+
+    def rank(row):
+        shared = 0
+        for a, b in zip(code, row["noc_code"]):
+            if a != b:
+                break
+            shared += 1
+        return (-shared, -row["tightness_score"], row["occupation"])
+
+    pool["rank"] = pool.apply(rank, axis=1)
+    similar = pool.sort_values("rank").head(6)
+    # Keep only genuinely related: shared prefix of 3+ digits, or same sector.
+    similar = similar[
+        similar.apply(lambda r: r["rank"][0] <= -3 or r["sector"] == selected["sector"], axis=1)
+    ]
+    st.subheader("Similar work forecast to be short of workers")
+    if similar.empty:
+        st.write("No similar occupations are forecast to be short of workers. Browse the map below instead.")
+    else:
+        for _, row in similar.iterrows():
+            if st.button(f'{row["occupation"]} — {row["tightness"]}', key=f'sim-{row["noc_code"]}'):
+                st.query_params["noc"] = row["noc_code"]
+                st.rerun()
+
+# --- 3. Map of all jobs -------------------------------------------------------
+st.subheader(f"Every occupation ({total})")
+st.write("One square per occupation, grouped by sector. Blue means shortage. Ochre means surplus. "
+         "Hover or tap a square to see its name and forecast.")
+legend = "".join(
+    f'<span><i style="background:{colour}"></i>{html.escape(name)} ({int(counts.get(name, 0))})</span>'
+    for name, colour, _ in FORECAST
+)
+st.markdown(f'<div class="legend">{legend}</div>', unsafe_allow_html=True)
+
+sel_code = selected["noc_code"] if selected is not None else None
+rows_html = []
+for digit, sector_name in SECTORS.items():
+    part = df[df["noc_code"].str[0] == digit].sort_values(
+        ["tightness_score", "occupation"], ascending=[False, True]
+    )
+    if part.empty:
+        continue
+    squares = "".join(
+        f'<span class="sq{" sel" if r.noc_code == sel_code else ""}" '
+        f'style="background:{COLOUR[r.tightness]}" '
+        f'title="{html.escape(r.occupation)} ({r.noc_code}) — {html.escape(r.tightness)}"></span>'
+        for r in part.itertuples()
+    )
+    rows_html.append(
+        f'<div class="sector-row"><div class="sector-name">{html.escape(sector_name)} '
+        f'({len(part)})</div><div class="squares">{squares}</div></div>'
+    )
+st.markdown("".join(rows_html), unsafe_allow_html=True)
+
+with st.expander("Searchable table (same data as the map)"):
+    table_query = st.text_input("Filter the table", key="table-filter")
+    table = df[["noc_code", "occupation", "sector", "education", "tightness"]].rename(
+        columns={"noc_code": "NOC", "occupation": "Occupation", "sector": "Sector",
+                 "education": "Usual education", "tightness": "Forecast"}
+    )
+    if table_query:
+        table = table[table["Occupation"].str.contains(table_query, case=False, na=False)]
+    st.dataframe(table, width="stretch", hide_index=True)
+
+# --- 4. Data and tech roles ----------------------------------------------------
+st.subheader("Data and tech roles")
+tech = df[df["is_data_role"] == True].sort_values(  # noqa: E712
+    ["tightness_score", "occupation"], ascending=[False, True]
+)
+st.dataframe(
+    tech[["noc_code", "occupation", "tightness"]].rename(
+        columns={"noc_code": "NOC", "occupation": "Occupation", "tightness": "Forecast"}
+    ),
+    width="stretch",
+    hide_index=True,
+)
+
+# Edmonton region outlook, if present (kept from the earlier version).
+if EDMONTON.exists():
+    edm = pd.read_csv(EDMONTON)
     focus = edm[edm["occupation"].str.startswith("212", na=False)]
     if not focus.empty:
         r = focus.iloc[0]
-        st.success(f"Edmonton applied-science professionals (NOC 212, includes data scientists & database analysts): "
-                   f"{int(r['emp_2023']):,} jobs in 2023 → {int(r['emp_2033']):,} forecast in 2033 "
-                   f"({r['avg_growth']*100:.1f}% average annual growth).")
-    st.dataframe(edm.sort_values("avg_growth", ascending=False).head(15), use_container_width=True)
-except FileNotFoundError:
-    st.info("Edmonton regional data file not found yet.")
+        st.write(
+            f"Edmonton region: applied-science professionals (NOC 212, which includes data "
+            f"scientists and database analysts) are forecast to grow from "
+            f"{int(r['emp_2023']):,} jobs in 2023 to {int(r['emp_2033']):,} in 2033."
+        )
 
-st.caption("Pipeline: Alberta open data → Python cleaning → SQL → this dashboard. "
-           "GitHub: Ujjwol719/alberta-in-demand-occupations")
+# --- 5. Footer ------------------------------------------------------------------
+st.divider()
+st.markdown(
+    "**How to read this:** Notable Shortage and Mild Shortage mean more openings than workers "
+    "are expected. Relatively Balanced means about even. Mild Surplus and Notable Surplus mean "
+    "more workers than openings are expected.\n\n"
+    "Source: Alberta Short-Term Employment Forecast 2024–2026, open.alberta.ca. "
+    "Forecast period: 2024–2026. This is a forecast, not a guarantee of a job.\n\n"
+    "Built by Youju"
+)
