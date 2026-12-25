@@ -77,5 +77,18 @@ if category:
     view = view[view["tightness"].isin(category)]
 st.dataframe(view[["noc_code", "occupation", "tightness"]], use_container_width=True)
 
+st.subheader("📍 Edmonton region (2023–2033 outlook)")
+try:
+    edm = pd.read_csv(ROOT / "data" / "processed" / "edmonton_outlook_clean.csv")
+    focus = edm[edm["occupation"].str.startswith("212", na=False)]
+    if not focus.empty:
+        r = focus.iloc[0]
+        st.success(f"Edmonton applied-science professionals (NOC 212, includes data scientists & database analysts): "
+                   f"{int(r['emp_2023']):,} jobs in 2023 → {int(r['emp_2033']):,} forecast in 2033 "
+                   f"({r['avg_growth']*100:.1f}% average annual growth).")
+    st.dataframe(edm.sort_values("avg_growth", ascending=False).head(15), use_container_width=True)
+except FileNotFoundError:
+    st.info("Edmonton regional data file not found yet.")
+
 st.caption("Pipeline: Alberta open data → Python cleaning → SQL → this dashboard. "
            "GitHub: Ujjwol719/alberta-in-demand-occupations")
