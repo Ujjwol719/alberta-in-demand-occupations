@@ -89,6 +89,20 @@ def load():
 
 
 df = load()
+
+# Left-side options: click one and the page changes.
+with st.sidebar:
+    st.header("Options")
+    view = st.radio(
+        "What do you want to see?",
+        ["Find my job", "All jobs map", "Top shortage jobs", "Data and tech roles", "Edmonton region"],
+    )
+    st.divider()
+    sector_pick = st.multiselect("Sector", list(SECTORS.values()))
+    forecast_pick = st.multiselect("Forecast", [name for name, _, _ in FORECAST])
+    education_pick = st.multiselect("Usual education", list(dict.fromkeys(TEER.values())))
+    st.caption("Filters change the map and table below.")
+
 total = len(df)
 shortage = int((df["tightness_score"] > 0).sum())
 counts = df["tightness"].value_counts()
@@ -195,10 +209,40 @@ legend = "".join(
 )
 st.markdown(f'<div class="legend">{legend}</div>', unsafe_allow_html=True)
 
+filtered = df
+if sector_pick:
+    filtered = filtered[filtered["sector"].isin(sector_pick)]
+if forecast_pick:
+    filtered = filtered[filtered["tightness"].isin(forecast_pick)]
+if education_pick:
+    filtered = filtered[filtered["education"].isin(education_pick)]
+st.write(f"Showing {len(filtered)} of {total} occupations with your options.")
+
+# Bars: occupations per forecast category
+bar_counts = filtered["tightness"].value_counts()
+bars = "".join(
+    f'<div style="display:flex;align-items:center;gap:.6rem;margin:.25rem 0">'
+    f'<span style="width:150px">{html.escape(name)}</span>'
+    f'<span style="height:18px;background:{colour};width:{int(bar_counts.get(name,0))}px;max-width:55%"></span>'
+    f'<strong>{int(bar_counts.get(name,0))}</strong></div>'
+    for name, colour, _ in FORECAST
+)
+st.markdown(bars, unsafe_allow_html=True)
+
+if view == "Top shortage jobs":
+    st.subheader("Top shortage jobs")
+    top = filtered[filtered["tightness_score"] > 0].sort_values(
+        ["tightness_score", "occupation"], ascending=[False, True]
+    ).head(20)
+    for _, row in top.iterrows():
+        if st.button(f'{row["occupation"]} — {row["tightness"]}', key=f'top-{row["noc_code"]}'):
+            st.query_params["noc"] = row["noc_code"]
+            st.rerun()
+
 sel_code = selected["noc_code"] if selected is not None else None
 rows_html = []
 for digit, sector_name in SECTORS.items():
-    part = df[df["noc_code"].str[0] == digit].sort_values(
+    part = filtered[filtered["noc_code"].str[0] == digit].sort_values(
         ["tightness_score", "occupation"], ascending=[False, True]
     )
     if part.empty:
