@@ -1,0 +1,97 @@
+occupation,emp_2023,emp_2033,avg_growth,region
+Total,865700,1089800.0,0.023301538870031037,Edmonton
+000 Legislative and senior managers (except legislators),1200,4200.0,0.1309208513418751,Edmonton
+"100 Specialized middle management occupations in administrative services, financial and business services and communication (except broadcasting)",14200,18400.0,0.026237567215622336,Edmonton
+111 Professional occupations in finance,20100,25800.0,0.025054409681825353,Edmonton
+112 Professional occupations in business,17800,22800.0,0.02464437257407235,Edmonton
+120 Administrative and financial supervisors,6100,7800.0,0.024814029919898804,Edmonton
+121 Specialized administrative occupations,9700,12400.0,0.024841679623439573,Edmonton
+"122 Accounting, insurance and related business administrative occupations",13300,15400.0,0.01449824770785002,Edmonton
+131 Administrative occupations,28900,34900.0,0.01905513449586609,Edmonton
+132 Transportation and production logistics coordinators and customs brokers and related broker occupations,1500,1900.0,0.022601974840635974,Edmonton
+"141 Office, court, and data support occupations",14000,11300.0,-0.021205124074695835,Edmonton
+"142 Financial, insurance and related administrative support workers",7500,8400.0,0.011582231128845665,Edmonton
+"143 Library, correspondence and other clerks",1000,900.0,-0.013972913386664298,Edmonton
+"144 Supply chain logistics, tracking and scheduling coordination occupations",9300,10300.0,0.010614499453609372,Edmonton
+"200 Specialized middle management occupations in engineering, architecture, science and information systems",4600,6000.0,0.02651963886447244,Edmonton
+211 Professional occupations in natural sciences,4200,5700.0,0.031627149411556976,Edmonton
+212 Professional occupations in applied sciences (except engineering),28500,45700.0,0.04836073236642622,Edmonton
+213 Professional occupations in engineering,19400,24800.0,0.025046467337409006,Edmonton
+221 Technical occupations related to natural sciences,2800,3800.0,0.031614640740574275,Edmonton
+222 Technical occupations related to applied sciences (except engineering),12500,16200.0,0.02629278569261424,Edmonton
+223 Technical occupations related to engineering,8500,10900.0,0.02525421082774908,Edmonton
+300 Specialized middle management occupations in health care,1500,2200.0,0.041777492731267275,Edmonton
+311 Health treating and consultation services professionals,9200,13000.0,0.035342228731409596,Edmonton
+312 Therapy and assessment professionals,5800,8800.0,0.04219015680985523,Edmonton
+313 Nursing and allied health professionals,14600,21300.0,0.03901741028724084,Edmonton
+321 Technical occupations in health (except practitioners of natural healing),21700,31300.0,0.03709233798207412,Edmonton
+322 Practitioners of natural healing,2500,3800.0,0.04280353268090771,Edmonton
+331 Assisting occupations in support of health services,23300,32500.0,0.03384596722154605,Edmonton
+"400 Managers in public administration, in education and social and community services and in public protection services",5100,7000.0,0.032667622857261366,Edmonton
+411 Professional occupations in law,3500,4600.0,0.029719340015430105,Edmonton
+412 Professional occupations in education services,31300,40900.0,0.02719640019988574,Edmonton
+413 Professional occupations in social and community services,10900,15100.0,0.03270239899914242,Edmonton
+414 Professional occupations in government services,9900,13100.0,0.02819410294836191,Edmonton
+421 Occupations in front-line public protection services,5300,6400.0,0.019339188114647365,Edmonton
+"422 Paraprofessional occupations in legal, social, community and education services",16000,22600.0,0.03513924234864383,Edmonton
+431 Assisting occupations in educational,7100,10900.0,0.04377140579147589,Edmonton
+432 Assisting occupations in legal and public protection,2000,2800.0,0.030211911034205507,Edmonton
+441 Home care provider occupations,3800,5400.0,0.0361547024938977,Edmonton
+442 Primary combat members of the Canadian Armed Forces,,100.0,0.196013542851239,Edmonton
+"451 Student monitors, crossing guards and related occupations",400,600.0,0.02784340729841267,Edmonton
+"500 Specialized middle management occupations in art, culture, recreation and sport",900,1500.0,0.044663578854393204,Edmonton
+511 Professional occupations in art and culture,4700,6900.0,0.03814982125469526,Edmonton
+521 Technical occupations in art and culture,5900,8200.0,0.03237015063637309,Edmonton
+531 Occupations in art and culture,3400,4900.0,0.037621181482573963,Edmonton
+532 Occupations in sports,600,1000.0,0.04969000379145847,Edmonton
+541 Support occupations in sport,,,,Edmonton
+551 Support occupations in art and culture,300,500.0,0.04554066391405602,Edmonton
+600 Middle management occupations in retail and wholesale trade and customer services,21900,26600.0,0.019472677956742658,Edmonton
+620 Retail sales and service supervisors,19500,23800.0,0.01998962871935519,Edmonton
+621 Specialized sales occupations,7800,9000.0,0.014611585121903147,Edmonton
+622 Specialized services occupations,3400,4700.0,0.03192681466712046,Edmonton
+631 Occupations in sales,10100,11300.0,0.011581964683591017,Edmonton
+632 Occupations in services,15400,18900.0,0.020735828705269733,Edmonton
+641 Retail salespersons and non-technical wholesale trade sales and account representatives,37600,42500.0,0.012323358584732769,Edmonton
+642 Occupations in personal service,400,600.0,0.039341884925424876,Edmonton
+"643 Occupations in food, accommodation and tourism",6700,8900.0,0.029106409448605763,Edmonton
+"644 Occupations in customer, information and protective services",13500,16800.0,0.021662667425376834,Edmonton
+651 Sales support occupations,24700,26000.0,0.005278527559293478,Edmonton
+"652 Support occupations in food, accommodation and tourism",27500,30100.0,0.009107966671890556,Edmonton
+653 Support occupations in cleaning and related services,17900,18600.0,0.0037342562027561144,Edmonton
+700 Middle management occupations in trades and transportation,14400,18900.0,0.027580589323846882,Edmonton
+720 Technical trades contractors and supervisors,18500,24000.0,0.02644777370300997,Edmonton
+721 Technical industrial trades,9100,10400.0,0.013912359993850676,Edmonton
+722 Technical electrical trades,10600,13900.0,0.02779458058443649,Edmonton
+723 Technical construction trades,12600,16100.0,0.024502134865640946,Edmonton
+724 Technical maintenance trades,22000,26500.0,0.018980585261595784,Edmonton
+725 Technical equipment operation trades,800,1000.0,0.027554507928353324,Edmonton
+726 Transportation officers and controllers,1500,2200.0,0.038473928451348005,Edmonton
+729 Other technical trades,400,600.0,0.02870953946826744,Edmonton
+731 General construction trades,6100,7900.0,0.026585663694023466,Edmonton
+"732 Building maintenance installers, servicers and repairers",7100,8900.0,0.02374795818200226,Edmonton
+733 Transportation occupations,21700,26000.0,0.01818314528373608,Edmonton
+"734 Operators, drillers and blasters",5400,6500.0,0.018719277741951767,Edmonton
+741 Mail and message distribution occupations,2500,3100.0,0.020792044613876015,Edmonton
+"742 Transport equipment operators, utility maintenance and related workers",4400,5500.0,0.023205725871702266,Edmonton
+751 Helpers and labourers,17900,22200.0,0.021748681440338834,Edmonton
+"752 Transport drivers, operators and labourers",8400,10000.0,0.017601321453288344,Edmonton
+800 Middle management occupations in production and agriculture,15500,16300.0,0.005042276971048376,Edmonton
+"820 Supervisors in natural resources, agriculture and related production",12300,14800.0,0.01869958106574956,Edmonton
+831 Occupations in natural resources and fisheries,3900,4500.0,0.014547789862326499,Edmonton
+841 Workers in natural resources and fisheries,4000,4600.0,0.01377468034525342,Edmonton
+"851 Harvesting, landscaping and natural resources labourers",9300,11600.0,0.022822661139466606,Edmonton
+900 Middle management occupations in manufacturing and utilities,3700,4200.0,0.014542553677987869,Edmonton
+"920 Supervisors, processing, manufacturing, assembly and fabrication occupations",3600,5000.0,0.03256943586353778,Edmonton
+921 Utilities equipment operators and controllers,2300,2500.0,0.009702586266591328,Edmonton
+931 Central control and process operators in processing and manufacturing,3300,3700.0,0.009507719286577366,Edmonton
+932 Aircraft assemblers and aircraft assembly inspectors,100,200.0,0.04567942641299201,Edmonton
+941 Processing and manufacturing machine operators and related production workers,8400,10300.0,0.020659024838090945,Edmonton
+942 Assemblers and inspectors in manufacturing,5900,6900.0,0.015798091874365917,Edmonton
+"951 Labourers in processing, manufacturing and utilities",3400,4200.0,0.020295934560992213,Edmonton
+Notes: ,,,,Edmonton
+Blank: Occupations with less than 50 persons or quality concerns have been suppressed or removed. ,,,,Edmonton
+The sum of employment for all 3-digit NOCs might not add up to the total due to rounding and suppression.,,,,Edmonton
+"Source: Alberta’s occupational outlook, 2023-2033",,,,Edmonton
+"Prepared by Jobs, Economy and Trade - Labour Market Evidence.",,,,Edmonton
+For further information contact JET.LFSAnalyst@gov.ab.ca.,,,,Edmonton
