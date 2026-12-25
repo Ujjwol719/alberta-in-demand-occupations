@@ -12,6 +12,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "processed" / "stef_clean.csv"
 EDMONTON = ROOT / "data" / "processed" / "edmonton_outlook_clean.csv"
+CALGARY = ROOT / "data" / "processed" / "calgary_outlook_clean.csv"
 
 SECTORS = {
     "0": "Senior management",
@@ -95,7 +96,7 @@ with st.sidebar:
     st.header("Options")
     view = st.radio(
         "What do you want to see?",
-        ["Find my job", "All jobs map", "Top shortage jobs", "Data and tech roles", "Edmonton region"],
+        ["Find my job", "All jobs map", "Top shortage jobs", "Data and tech roles", "Edmonton region", "Calgary region"],
     )
     st.divider()
     sector_pick = st.multiselect("Sector", list(SECTORS.values()))
@@ -291,6 +292,18 @@ if EDMONTON.exists():
         r = focus.iloc[0]
         st.write(
             f"Edmonton region: applied-science professionals (NOC 212, which includes data "
+            f"scientists and database analysts) are forecast to grow from "
+            f"{int(r['emp_2023']):,} jobs in 2023 to {int(r['emp_2033']):,} in 2033."
+        )
+
+st.subheader("Location: Calgary region")
+if CALGARY.exists():
+    cal = pd.read_csv(CALGARY)
+    focus = cal[cal["occupation"].str.startswith("212", na=False)]
+    if not focus.empty:
+        r = focus.iloc[0]
+        st.write(
+            f"Calgary region: applied-science professionals (NOC 212, which includes data "
             f"scientists and database analysts) are forecast to grow from "
             f"{int(r['emp_2023']):,} jobs in 2023 to {int(r['emp_2033']):,} in 2033."
         )
